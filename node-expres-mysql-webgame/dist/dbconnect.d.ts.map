@@ -1,1 +1,1 @@
-{"version":3,"file":"dbconnect.d.ts","sourceRoot":"","sources":["../dbconnect.ts"],"names":[],"mappings":"AAAA,OAAc,EAAE,UAAU,EAAE,MAAM,QAAQ,CAAC;AAK3C,eAAO,MAAM,IAAI,EAAE,UAMjB,CAAC"}
+{"version":3,"file":"dbconnect.d.ts","sourceRoot":"","sources":["../dbconnect.ts"],"names":[],"mappings":"AAAA,OAAc,EAAE,UAAU,EAAE,MAAM,QAAQ,CAAC;AAE3C,eAAO,MAAM,IAAI,EAAE,UAMjB,CAAC"}

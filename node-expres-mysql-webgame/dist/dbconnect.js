@@ -5,13 +5,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.conn = void 0;
 const mysql2_1 = __importDefault(require("mysql2"));
-const dotenv_1 = __importDefault(require("dotenv"));
-dotenv_1.default.config();
 exports.conn = mysql2_1.default.createConnection({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASS,
-    database: process.env.DB_NAME,
-    port: Number(process.env.DB_PORT),
+    host: "202.28.34.210",
+    user: "66011212143",
+    password: "66011212143",
+    database: "db66011212143",
+    port: 3309,
 });
 //# sourceMappingURL=dbconnect.js.map
