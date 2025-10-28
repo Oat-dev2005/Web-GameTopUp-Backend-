@@ -24,11 +24,7 @@ exports.router.get("/:userId", (req, res) => {
     dbconnect_1.conn.query(sql, [userId], (err, results) => {
         if (err) {
             console.error("DB ERROR (get purchases):", err);
-            return res.status(500).json({
-                success: false,
-                message: "ดึงรายการที่ซื้อแล้วล้มเหลว",
-                error: err,
-            });
+            return res.status(500).json({ success: false, message: "ดึงรายการที่ซื้อแล้วล้มเหลว", error: err });
         }
         return res.json({ success: true, data: results });
     });
@@ -47,9 +43,7 @@ exports.router.post("/check", (req, res) => {
     dbconnect_1.conn.query(sql, [userId, gameId], (err, results) => {
         if (err) {
             console.error("DB ERROR (check purchase):", err);
-            return res
-                .status(500)
-                .json({ success: false, message: "ตรวจสอบล้มเหลว", error: err });
+            return res.status(500).json({ success: false, message: "ตรวจสอบล้มเหลว", error: err });
         }
         const purchased = results[0].cnt > 0;
         return res.json({ success: true, purchased });
@@ -67,10 +61,7 @@ exports.router.post("/check", (req, res) => {
  */
 exports.router.post("/buy", (req, res) => {
     const { userId, gameIds, totalPrice } = req.body;
-    if (!userId ||
-        !Array.isArray(gameIds) ||
-        gameIds.length === 0 ||
-        totalPrice == null) {
+    if (!userId || !Array.isArray(gameIds) || gameIds.length === 0 || totalPrice == null) {
         return res.status(400).json({ success: false, message: "ข้อมูลไม่ครบ" });
     }
     // 1) ตรวจสอบว่ามีเกมซ้ำ (user เคยซื้อแล้ว) หรือไม่
@@ -79,11 +70,7 @@ exports.router.post("/buy", (req, res) => {
     dbconnect_1.conn.query(checkSql, [userId, ...gameIds], (err, existingRows) => {
         if (err) {
             console.error("DB ERROR (check existing purchases):", err);
-            return res.status(500).json({
-                success: false,
-                message: "ตรวจสอบการซื้อซ้ำล้มเหลว",
-                error: err,
-            });
+            return res.status(500).json({ success: false, message: "ตรวจสอบการซื้อซ้ำล้มเหลว", error: err });
         }
         const alreadyBoughtIds = existingRows.map((r) => r.game_id);
         if (alreadyBoughtIds.length > 0) {
@@ -98,9 +85,7 @@ exports.router.post("/buy", (req, res) => {
         dbconnect_1.conn.query(balanceSql, [userId], (err2, balResults) => {
             if (err2) {
                 console.error("DB ERROR (get balance):", err2);
-                return res
-                    .status(500)
-                    .json({ success: false, message: "ดึงยอดเงินล้มเหลว", error: err2 });
+                return res.status(500).json({ success: false, message: "ดึงยอดเงินล้มเหลว", error: err2 });
             }
             if (!balResults || balResults.length === 0) {
                 return res.status(404).json({ success: false, message: "ไม่พบผู้ใช้" });
@@ -114,11 +99,7 @@ exports.router.post("/buy", (req, res) => {
             dbconnect_1.conn.beginTransaction((tranErr) => {
                 if (tranErr) {
                     console.error("TRANSACTION ERROR:", tranErr);
-                    return res.status(500).json({
-                        success: false,
-                        message: "เริ่ม transaction ไม่ได้",
-                        error: tranErr,
-                    });
+                    return res.status(500).json({ success: false, message: "เริ่ม transaction ไม่ได้", error: tranErr });
                 }
                 // a) อัปเดตยอดเงินผู้ใช้
                 const newBalance = balance - total;
@@ -127,11 +108,7 @@ exports.router.post("/buy", (req, res) => {
                     if (errUpd) {
                         console.error("DB ERROR (update balance):", errUpd);
                         return dbconnect_1.conn.rollback(() => {
-                            res.status(500).json({
-                                success: false,
-                                message: "อัปเดตยอดเงินล้มเหลว",
-                                error: errUpd,
-                            });
+                            res.status(500).json({ success: false, message: "อัปเดตยอดเงินล้มเหลว", error: errUpd });
                         });
                     }
                     // b) บันทึกประวัติใน wallet (type = 'purchase')
@@ -141,11 +118,7 @@ exports.router.post("/buy", (req, res) => {
                         if (errWallet) {
                             console.error("DB ERROR (insert wallet):", errWallet);
                             return dbconnect_1.conn.rollback(() => {
-                                res.status(500).json({
-                                    success: false,
-                                    message: "บันทึก wallet ล้มเหลว",
-                                    error: errWallet,
-                                });
+                                res.status(500).json({ success: false, message: "บันทึก wallet ล้มเหลว", error: errWallet });
                             });
                         }
                         // c) บันทึกแต่ละเกมลง game_purchases (bulk insert)
@@ -156,11 +129,7 @@ exports.router.post("/buy", (req, res) => {
                             if (errInsert) {
                                 console.error("DB ERROR (insert game_purchases):", errInsert);
                                 return dbconnect_1.conn.rollback(() => {
-                                    res.status(500).json({
-                                        success: false,
-                                        message: "บันทึกการซื้อล้มเหลว",
-                                        error: errInsert,
-                                    });
+                                    res.status(500).json({ success: false, message: "บันทึกการซื้อล้มเหลว", error: errInsert });
                                 });
                             }
                             // ทั้งหมดเรียบร้อย -> commit
@@ -168,11 +137,7 @@ exports.router.post("/buy", (req, res) => {
                                 if (commitErr) {
                                     console.error("COMMIT ERROR:", commitErr);
                                     return dbconnect_1.conn.rollback(() => {
-                                        res.status(500).json({
-                                            success: false,
-                                            message: "commit ล้มเหลว",
-                                            error: commitErr,
-                                        });
+                                        res.status(500).json({ success: false, message: "commit ล้มเหลว", error: commitErr });
                                     });
                                 }
                                 return res.json({

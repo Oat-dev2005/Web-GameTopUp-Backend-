@@ -15,6 +15,6 @@ exports.app.use(body_parser_1.default.json());
 exports.app.use((0, cors_1.default)());
 exports.app.use("/user", user_1.router);
 exports.app.use("/game", game_1.router);
-exports.app.use("/purchases", purchases_1.router);
+exports.app.use('/purchases', purchases_1.router);
 exports.app.use("/uploads", express_1.default.static("uploads"));
 //# sourceMappingURL=app.js.map

@@ -95,26 +95,26 @@ exports.router.get("/:id", (req, res) => {
     });
 });
 // DELETE ลบเกมตาม id
-exports.router.delete("/:id", (req, res) => {
+exports.router.delete('/:id', (req, res) => {
     const id = req.params.id;
-    const sql = "DELETE FROM games WHERE id = ?";
+    const sql = 'DELETE FROM games WHERE id = ?';
     dbconnect_1.conn.query(sql, [id], (err, result) => {
         if (err) {
-            console.error("DB ERROR:", err);
+            console.error('DB ERROR:', err);
             return res.status(500).json({
                 success: false,
-                message: "ลบเกมไม่สำเร็จ",
+                message: 'ลบเกมไม่สำเร็จ',
                 error: err,
             });
         }
         res.json({
             success: true,
-            message: "ลบเกมสำเร็จ ✅",
+            message: 'ลบเกมสำเร็จ ✅',
         });
     });
 });
 // PUT อัปเดตเกม (เฉพาะ Gname, Gprice, category, detail, Gimage)
-exports.router.put("/:id", upload.single("Gimage"), (req, res) => {
+exports.router.put('/:id', upload.single("Gimage"), (req, res) => {
     const id = req.params.id;
     const { Gname, Gprice, category, detail } = req.body;
     const Gimage = req.file ? req.file.filename : null;
@@ -132,7 +132,7 @@ exports.router.put("/:id", upload.single("Gimage"), (req, res) => {
       Gprice = ?, 
       category = ?, 
       detail = ?
-      ${Gimage ? ", Gimage = ?" : ""}
+      ${Gimage ? ', Gimage = ?' : ''}
     WHERE id = ?
   `;
     // เตรียม params ให้ตรงกับ SQL
@@ -141,12 +141,10 @@ exports.router.put("/:id", upload.single("Gimage"), (req, res) => {
         : [Gname, Gprice, category, detail, id];
     dbconnect_1.conn.query(sql, params, (err, result) => {
         if (err) {
-            console.error("DB Error:", err);
-            return res
-                .status(500)
-                .json({ success: false, message: "อัปเดตเกมไม่สำเร็จ", error: err });
+            console.error('DB Error:', err);
+            return res.status(500).json({ success: false, message: 'อัปเดตเกมไม่สำเร็จ', error: err });
         }
-        res.json({ success: true, message: "อัปเดตเกมเรียบร้อย ✅" });
+        res.json({ success: true, message: 'อัปเดตเกมเรียบร้อย ✅' });
     });
 });
 //# sourceMappingURL=game.js.map
